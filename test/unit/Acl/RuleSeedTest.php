@@ -32,31 +32,51 @@ final class RuleSeedTest extends TestCase
     #[Test]
     public function differsWhenTheAssertionsDiffer(): void
     {
-        self::assertFalse($this->seed()->equals(other: $this->seed(assertions: ['Ownership'])));
+        self::assertFalse($this->seed()->equals(
+            other: $this->seed(
+                assertions: ['Ownership'],
+            ),
+        ));
     }
 
     #[Test]
     public function differsWhenTheParentDiffers(): void
     {
-        self::assertFalse($this->seed()->equals(other: $this->seed(parentResourceId: 'admin')));
+        self::assertFalse($this->seed()->equals(
+            other: $this->seed(
+                parentResourceId: 'admin',
+            ),
+        ));
     }
 
     #[Test]
     public function differsWhenTheResourceDiffers(): void
     {
-        self::assertFalse($this->seed()->equals(other: $this->seed(resourceId: 'user.register.read')));
+        self::assertFalse($this->seed()->equals(
+            other: $this->seed(
+                resourceId: 'user.register.read',
+            ),
+        ));
     }
 
     #[Test]
     public function differsWhenTheRoleDiffers(): void
     {
-        self::assertFalse($this->seed()->equals(other: $this->seed(roleId: 'Member')));
+        self::assertFalse($this->seed()->equals(
+            other: $this->seed(
+                roleId: 'Member',
+            ),
+        ));
     }
 
     #[Test]
     public function differsWhenTheTypeDiffers(): void
     {
-        self::assertFalse($this->seed()->equals(other: $this->seed(type: RuleType::Deny)));
+        self::assertFalse($this->seed()->equals(
+            other: $this->seed(
+                type: RuleType::Deny,
+            ),
+        ));
     }
 
     #[Test]
@@ -65,8 +85,12 @@ final class RuleSeedTest extends TestCase
         $ruleSeed = $this->seed();
         $same     = $this->seed();
 
-        self::assertTrue($ruleSeed->equals(other: $same));
-        self::assertTrue($ruleSeed->equals(other: $ruleSeed));
+        self::assertTrue($ruleSeed->equals(
+            other: $same,
+        ));
+        self::assertTrue($ruleSeed->equals(
+            other: $ruleSeed,
+        ));
     }
 
     /**
